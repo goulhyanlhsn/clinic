@@ -1,0 +1,874 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="عيادة إشراقة لطب الأسنان - احجز موعدك عبر الإنترنت. علاجات الأسنان، التجميل والحالات المستعجلة بالرباط."
+    />
+    <meta name="theme-color" content="#93C572" />
+    <title>إشراقة | عيادة طب الأسنان — حجز المواعيد</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&family=Tajawal:wght@300;400;500;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css?v=9" />
+  </head>
+  <body>
+    <!-- ===== HEADER ===== -->
+    <header class="header" id="header">
+      <div class="header__inner">
+        <div class="header__logo">
+          <div class="header__logo-text-wrap">
+            <span class="header__logo-text">إشراقة</span>
+            <span class="header__logo-sub">عيادة طب الأسنان</span>
+          </div>
+        </div>
+
+        <div class="header__search">
+          <svg
+            class="header__search-icon"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <circle cx="11" cy="11" r="8" />
+            <line x1="21" y1="21" x2="16.65" y2="16.65" />
+          </svg>
+          <input
+            type="text"
+            class="header__search-input"
+            id="searchInput"
+            placeholder="ابحث عن علاج..."
+            autocomplete="off"
+          />
+          <button
+            class="header__search-clear"
+            id="searchClear"
+            aria-label="مسح البحث"
+            style="display: none"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <line x1="18" y1="6" x2="6" y2="18" />
+              <line x1="6" y1="6" x2="18" y2="18" />
+            </svg>
+          </button>
+        </div>
+
+        <div class="header__right">
+          <div class="header__hours">
+            <svg
+              class="header__hours-icon"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <circle cx="12" cy="12" r="10" />
+              <polyline points="12 6 12 12 16 14" />
+            </svg>
+            <div class="header__hours-text">
+              <span class="header__hours-time" dir="ltr">09:00 - 19:00</span>
+              <span class="header__hours-status"
+                ><span class="header__status-dot"></span> مفتوح اليوم</span
+              >
+            </div>
+          </div>
+          <button
+            class="header__cart"
+            id="cartToggle"
+            aria-label="افتح اختياراتي"
+          >
+            <svg
+              class="header__cart-icon"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <rect x="3" y="4" width="18" height="18" rx="2" />
+              <line x1="16" y1="2" x2="16" y2="6" />
+              <line x1="8" y1="2" x2="8" y2="6" />
+              <line x1="3" y1="10" x2="21" y2="10" />
+              <polyline points="9 15 11 17 15 13" />
+            </svg>
+            <span class="header__cart-count" id="cartCount">0</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- ===== HERO BANNER ===== -->
+    <section class="hero">
+      <div class="hero__banner-wrap">
+        <picture>
+          <img
+            class="hero__banner"
+            src="images/don.jpeg"
+            alt="عيادة إشراقة لطب الأسنان"
+            loading="eager"
+          />
+        </picture>
+      </div>
+    </section>
+
+    <!-- ===== HOME VIEW (default) ===== -->
+    <div class="container" id="homeView">
+      <div class="home-view">
+        <div class="home-view__main">
+          <h2 class="home-view__title">اكتشف خدماتنا</h2>
+          <div class="home-categories" id="homeCategories">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+
+        <aside class="cart-sidebar" id="homeCartSidebar">
+          <div class="cart-sidebar__header">
+            <h2 class="cart-sidebar__title">
+              <svg
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <rect x="3" y="4" width="18" height="18" rx="2" />
+                <line x1="16" y1="2" x2="16" y2="6" />
+                <line x1="8" y1="2" x2="8" y2="6" />
+                <line x1="3" y1="10" x2="21" y2="10" />
+              </svg>
+              الخدمات المختارة
+            </h2>
+          </div>
+          <div class="cart-sidebar__empty" id="homeCartSidebarEmpty">
+            <svg
+              class="cart-sidebar__empty-icon"
+              viewBox="0 0 24 24"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <rect
+                x="3"
+                y="4"
+                width="18"
+                height="18"
+                rx="2"
+                stroke="#145A32"
+                stroke-width="1.5"
+              />
+              <line
+                x1="16"
+                y1="2"
+                x2="16"
+                y2="6"
+                stroke="#145A32"
+                stroke-width="1.5"
+              />
+              <line
+                x1="8"
+                y1="2"
+                x2="8"
+                y2="6"
+                stroke="#145A32"
+                stroke-width="1.5"
+              />
+              <line
+                x1="3"
+                y1="10"
+                x2="21"
+                y2="10"
+                stroke="#145A32"
+                stroke-width="1.5"
+              />
+              <polyline
+                points="9 15 11 17 15 13"
+                stroke="#145A32"
+                stroke-width="1.5"
+                fill="none"
+              />
+            </svg>
+            <p class="cart-sidebar__empty-notice">
+              عند إضافة علاجات ستظهر هنا.
+            </p>
+          </div>
+          <div class="cart-sidebar__items" id="homeCartSidebarItems">
+            <!-- Rendered by JS -->
+          </div>
+          <div
+            class="cart-sidebar__footer"
+            id="homeCartSidebarFooter"
+            style="display: none"
+          >
+            <div class="cart-sidebar__summary">
+              <div class="cart-sidebar__summary-row">
+                <span>مجموع العلاجات</span>
+                <span id="homeCartSidebarSubtotal">0 درهم</span>
+              </div>
+              <div class="cart-sidebar__summary-row">
+                <span>الدفع</span>
+                <span id="homeCartSidebarDelivery">عند الزيارة</span>
+              </div>
+              <div
+                class="cart-sidebar__summary-row cart-sidebar__summary-row--total"
+              >
+                <span>المجموع التقديري</span>
+                <span id="homeCartSidebarTotal">0 درهم</span>
+              </div>
+            </div>
+            <p class="cart-sidebar__freedelivery">✅ تأكيد سريع عبر واتساب</p>
+            <button class="cart-sidebar__checkout-btn" id="homeCartCheckoutBtn">
+              <svg
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="currentColor"
+              >
+                <path
+                  d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"
+                />
+              </svg>
+              احجز موعدك
+            </button>
+          </div>
+        </aside>
+      </div>
+    </div>
+
+    <!-- ===== CATEGORY + SERVICES + SELECTION (single page) ===== -->
+    <div class="container" id="categoryView" style="display: none">
+      <!-- Main Three-Column Layout -->
+      <main class="main-layout">
+        <!-- Category Sidebar (left / horizontal scroll on mobile) -->
+        <aside
+          class="categories-sidebar"
+          id="categoriesSidebar"
+          aria-label="تصنيفات العلاجات"
+        >
+          <!-- Rendered by JS -->
+        </aside>
+
+        <!-- Services Column (center) -->
+        <div class="main-layout__products">
+          <div class="products-toolbar">
+            <button
+              class="products-back"
+              id="backToServices"
+              aria-label="العودة إلى العلاجات"
+            >
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.5"
+              >
+                <polyline points="15 18 9 12 15 6" />
+              </svg>
+              العودة إلى العلاجات
+            </button>
+            <div class="products-search">
+              <svg
+                class="products-search__icon"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <circle cx="11" cy="11" r="8" />
+                <line x1="21" y1="21" x2="16.65" y2="16.65" />
+              </svg>
+              <input
+                type="text"
+                class="products-search__input"
+                id="productsSearchInput"
+                placeholder="ابحث عن علاج..."
+                autocomplete="off"
+              />
+              <button
+                class="products-search__clear"
+                id="productsSearchClear"
+                aria-label="مسح البحث"
+                style="display: none"
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                >
+                  <line x1="18" y1="6" x2="6" y2="18" />
+                  <line x1="6" y1="6" x2="18" y2="18" />
+                </svg>
+              </button>
+            </div>
+          </div>
+          <div class="products-grid" id="productsGrid">
+            <!-- Rendered by JS -->
+          </div>
+          <div class="products-empty" id="productsEmpty" style="display: none">
+            <div class="products-empty__icon">🔍</div>
+            <h3 class="products-empty__title">لم يتم العثور على علاج</h3>
+            <p class="products-empty__text">جرّب بحثًا أو تصنيفًا آخر.</p>
+          </div>
+        </div>
+
+        <!-- Selection Sidebar (right) -->
+        <aside class="cart-sidebar" id="cartSidebar">
+          <div class="cart-sidebar__header">
+            <h2 class="cart-sidebar__title">
+              <svg
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <rect x="3" y="4" width="18" height="18" rx="2" />
+                <line x1="16" y1="2" x2="16" y2="6" />
+                <line x1="8" y1="2" x2="8" y2="6" />
+                <line x1="3" y1="10" x2="21" y2="10" />
+              </svg>
+              الخدمات المختارة
+            </h2>
+          </div>
+          <div class="cart-sidebar__empty" id="cartSidebarEmpty">
+            <svg
+              class="cart-sidebar__empty-icon"
+              viewBox="0 0 24 24"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <rect
+                x="3"
+                y="4"
+                width="18"
+                height="18"
+                rx="2"
+                stroke="#145A32"
+                stroke-width="1.5"
+              />
+              <line
+                x1="16"
+                y1="2"
+                x2="16"
+                y2="6"
+                stroke="#145A32"
+                stroke-width="1.5"
+              />
+              <line
+                x1="8"
+                y1="2"
+                x2="8"
+                y2="6"
+                stroke="#145A32"
+                stroke-width="1.5"
+              />
+              <line
+                x1="3"
+                y1="10"
+                x2="21"
+                y2="10"
+                stroke="#145A32"
+                stroke-width="1.5"
+              />
+              <polyline
+                points="9 15 11 17 15 13"
+                stroke="#145A32"
+                stroke-width="1.5"
+                fill="none"
+              />
+            </svg>
+            <p class="cart-sidebar__empty-notice">
+              عند إضافة علاجات ستظهر هنا.
+            </p>
+          </div>
+          <div class="cart-sidebar__items" id="cartSidebarItems">
+            <!-- Rendered by JS -->
+          </div>
+          <div
+            class="cart-sidebar__footer"
+            id="cartSidebarFooter"
+            style="display: none"
+          >
+            <div class="cart-sidebar__summary">
+              <div class="cart-sidebar__summary-row">
+                <span>مجموع العلاجات</span>
+                <span id="cartSidebarSubtotal">0 درهم</span>
+              </div>
+              <div class="cart-sidebar__summary-row">
+                <span>الدفع</span>
+                <span id="cartSidebarDelivery">عند الزيارة</span>
+              </div>
+              <div
+                class="cart-sidebar__summary-row cart-sidebar__summary-row--total"
+              >
+                <span>المجموع التقديري</span>
+                <span id="cartSidebarTotal">0 درهم</span>
+              </div>
+            </div>
+            <p class="cart-sidebar__freedelivery">✅ تأكيد سريع عبر واتساب</p>
+            <button class="cart-sidebar__checkout-btn" id="sidebarCheckoutBtn">
+              <svg
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="currentColor"
+              >
+                <path
+                  d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"
+                />
+              </svg>
+              احجز موعدك
+            </button>
+          </div>
+        </aside>
+      </main>
+    </div>
+
+    <!-- ===== SERVICE MODAL ===== -->
+    <div class="modal-overlay" id="productModal">
+      <div class="modal" role="dialog" aria-modal="true">
+        <button class="modal__close" id="modalClose" aria-label="إغلاق">
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.5"
+          >
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+        <div class="modal__image-wrap">
+          <img class="modal__image" id="modalImage" src="" alt="" />
+        </div>
+        <div class="modal__body">
+          <span class="modal__category" id="modalCategory"></span>
+          <h2 class="modal__title" id="modalTitle"></h2>
+          <p class="modal__desc" id="modalDesc"></p>
+          <div class="modal__price" id="modalPrice"></div>
+          <div class="modal__extras" id="modalExtras">
+            <h4 class="modal__extras-title">خيارات</h4>
+          </div>
+          <div class="modal__quantity">
+            <button
+              class="modal__qty-btn"
+              id="modalQtyMinus"
+              aria-label="تقليل"
+            >
+              &minus;
+            </button>
+            <span class="modal__qty-value" id="modalQtyValue">1</span>
+            <button class="modal__qty-btn" id="modalQtyPlus" aria-label="زيادة">
+              +
+            </button>
+          </div>
+          <button class="modal__add-btn" id="modalAddToCart">
+            أضف إلى اختياراتي &mdash; <span id="modalTotalPrice">150 درهم</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== MOBILE SELECTION DRAWER ===== -->
+    <div class="cart-overlay" id="cartOverlay"></div>
+    <aside class="cart-drawer" id="cartDrawer">
+      <div class="cart-drawer__header">
+        <h2 class="cart-drawer__title">
+          <svg
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <rect x="3" y="4" width="18" height="18" rx="2" />
+            <line x1="16" y1="2" x2="16" y2="6" />
+            <line x1="8" y1="2" x2="8" y2="6" />
+            <line x1="3" y1="10" x2="21" y2="10" />
+          </svg>
+          الخدمات المختارة
+        </h2>
+        <button
+          class="cart-drawer__close"
+          id="cartClose"
+          aria-label="إغلاق اختياراتي"
+        >
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.5"
+          >
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </div>
+      <div class="cart-drawer__empty" id="cartEmpty">
+        <svg
+          class="cart-drawer__empty-icon"
+          viewBox="0 0 24 24"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <rect
+            x="3"
+            y="4"
+            width="18"
+            height="18"
+            rx="2"
+            stroke="#145A32"
+            stroke-width="1.5"
+          />
+          <line
+            x1="16"
+            y1="2"
+            x2="16"
+            y2="6"
+            stroke="#145A32"
+            stroke-width="1.5"
+          />
+          <line
+            x1="8"
+            y1="2"
+            x2="8"
+            y2="6"
+            stroke="#145A32"
+            stroke-width="1.5"
+          />
+          <line
+            x1="3"
+            y1="10"
+            x2="21"
+            y2="10"
+            stroke="#145A32"
+            stroke-width="1.5"
+          />
+          <polyline
+            points="9 15 11 17 15 13"
+            stroke="#145A32"
+            stroke-width="1.5"
+            fill="none"
+          />
+        </svg>
+        <p class="cart-drawer__empty-notice">عند إضافة علاجات ستظهر هنا.</p>
+      </div>
+      <div class="cart-drawer__items" id="cartItems">
+        <!-- Rendered by JS -->
+      </div>
+      <div class="cart-drawer__footer" id="cartFooter" style="display: none">
+        <div class="cart-drawer__summary">
+          <div class="cart-drawer__summary-row">
+            <span>مجموع العلاجات</span>
+            <span id="cartSubtotal">0 درهم</span>
+          </div>
+          <div class="cart-drawer__summary-row">
+            <span>الدفع</span>
+            <span id="cartDelivery">عند الزيارة</span>
+          </div>
+          <div class="cart-drawer__summary-row cart-drawer__summary-row--total">
+            <span>المجموع التقديري</span>
+            <span id="cartTotal">0 درهم</span>
+          </div>
+        </div>
+        <p class="cart-drawer__freedelivery">✅ تأكيد سريع عبر واتساب</p>
+        <button class="cart-drawer__checkout-btn" id="checkoutBtn">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+            <path
+              d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"
+            />
+          </svg>
+          احجز موعدك
+        </button>
+      </div>
+    </aside>
+
+    <!-- ===== APPOINTMENT REQUEST ===== -->
+    <div class="checkout-overlay" id="checkoutOverlay">
+      <div class="checkout" id="checkoutSection">
+        <div class="checkout__header">
+          <button
+            class="checkout__back"
+            id="checkoutBack"
+            aria-label="العودة إلى اختياراتي"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.5"
+            >
+              <polyline points="15 18 9 12 15 6" />
+            </svg>
+          </button>
+          <h2 class="checkout__title">تأكيد طلب الموعد</h2>
+        </div>
+        <form class="checkout__form" id="checkoutForm" novalidate>
+          <div class="checkout__field">
+            <label class="checkout__label" for="custName">الاسم الكامل</label>
+            <input
+              class="checkout__input"
+              type="text"
+              id="custName"
+              placeholder="اسمك الكامل"
+              required
+            />
+          </div>
+          <div class="checkout__field">
+            <label class="checkout__label" for="custPhone">رقم الهاتف</label>
+            <input
+              class="checkout__input"
+              type="tel"
+              id="custPhone"
+              placeholder="06 00 00 00 00"
+              required
+            />
+          </div>
+          <div class="checkout__field">
+            <label class="checkout__label" for="apptDate"
+              >التاريخ المطلوب</label
+            >
+            <div class="datepicker" id="datepicker">
+              <input
+                class="checkout__input datepicker__input"
+                type="text"
+                id="apptDate"
+                placeholder="اختر التاريخ"
+                readonly
+                required
+                autocomplete="off"
+              />
+              <button
+                type="button"
+                class="datepicker__toggle"
+                id="datepickerToggle"
+                aria-label="فتح التقويم"
+                aria-expanded="false"
+              >
+                <i class="bi bi-calendar3"></i>
+              </button>
+              <div class="datepicker__panel" id="datepickerPanel" hidden>
+                <div class="datepicker__head">
+                  <button
+                    type="button"
+                    class="datepicker__nav"
+                    id="dpPrev"
+                    aria-label="الشهر السابق"
+                  >
+                    <i class="bi bi-chevron-right"></i>
+                  </button>
+                  <span class="datepicker__month" id="dpMonth"></span>
+                  <button
+                    type="button"
+                    class="datepicker__nav"
+                    id="dpNext"
+                    aria-label="الشهر التالي"
+                  >
+                    <i class="bi bi-chevron-left"></i>
+                  </button>
+                </div>
+                <div class="datepicker__weekdays" id="dpWeekdays"></div>
+                <div class="datepicker__days" id="dpDays"></div>
+              </div>
+            </div>
+          </div>
+          <div class="checkout__field">
+            <label class="checkout__label" for="apptTime">الوقت المطلوب</label>
+            <select class="checkout__input" id="apptTime" required>
+              <option value="">اختر الوقت</option>
+              <option value="09:00">09:00</option>
+              <option value="10:00">10:00</option>
+              <option value="11:00">11:00</option>
+              <option value="12:00">12:00</option>
+              <option value="14:00">14:00</option>
+              <option value="15:00">15:00</option>
+              <option value="16:00">16:00</option>
+              <option value="17:00">17:00</option>
+              <option value="18:00">18:00</option>
+            </select>
+          </div>
+          <div class="checkout__summary">
+            <h3 class="checkout__summary-title">ملخص الطلب</h3>
+            <div class="checkout__summary-items" id="checkoutItems"></div>
+            <div class="checkout__summary-totals">
+              <div class="checkout__summary-row">
+                <span>مجموع العلاجات</span>
+                <span id="checkoutSubtotal">0 درهم</span>
+              </div>
+              <div class="checkout__summary-row">
+                <span>الدفع</span>
+                <span id="checkoutDelivery">عند الزيارة</span>
+              </div>
+              <div class="checkout__summary-row checkout__summary-row--total">
+                <span>المجموع التقديري</span>
+                <span id="checkoutTotal">0 درهم</span>
+              </div>
+            </div>
+          </div>
+          <button type="submit" class="checkout__submit" id="checkoutSubmit">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+              <path
+                d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"
+              />
+            </svg>
+            إرسال طلب الموعد عبر واتساب
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- ===== SERVICE BENEFITS ===== -->
+    <section class="benefits">
+      <div class="container">
+        <div class="benefits__grid">
+          <div class="benefit">
+            <span class="benefit__icon"
+              ><i class="bi bi-shield-check"></i
+            ></span>
+            <h3 class="benefit__title">النظافة والتعقيم</h3>
+            <p class="benefit__text">بروتوكولات صارمة</p>
+          </div>
+          <div class="benefit">
+            <span class="benefit__icon"><i class="bi bi-people"></i></span>
+            <h3 class="benefit__title">فريق متخصص</h3>
+            <p class="benefit__text">في خدمتكم</p>
+          </div>
+          <div class="benefit">
+            <span class="benefit__icon"
+              ><i class="bi bi-calendar-check"></i
+            ></span>
+            <h3 class="benefit__title">مواعيد سريعة</h3>
+            <p class="benefit__text">عبر واتساب</p>
+          </div>
+          <div class="benefit">
+            <span class="benefit__icon"><i class="bi bi-heart-pulse"></i></span>
+            <h3 class="benefit__title">علاجات مخصصة</h3>
+            <p class="benefit__text">لكل أفراد الأسرة</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="footer">
+      <div class="container">
+        <div class="footer__inner text-center">
+          <!-- Brand -->
+          <div class="footer__logo">إشراقة</div>
+          <p class="footer__tagline">عيادة طب الأسنان وحجز المواعيد</p>
+          <div class="d-flex justify-content-center gap-2 my-3">
+            <a
+              href="https://instagram.com/"
+              class="footer__social-link"
+              aria-label="إنستغرام"
+              target="_blank"
+              rel="noopener"
+              ><i class="bi bi-instagram"></i
+            ></a>
+            <a
+              href="https://wa.me/212600000000"
+              class="footer__social-link"
+              aria-label="واتساب"
+              target="_blank"
+              rel="noopener"
+              ><i class="bi bi-whatsapp"></i
+            ></a>
+            <a
+              href="tel:+212600000000"
+              class="footer__social-link"
+              aria-label="الهاتف"
+              ><i class="bi bi-telephone"></i
+            ></a>
+          </div>
+
+          <!-- Contact -->
+          <ul class="footer__list footer__list--center">
+            <li class="footer__item">
+              <i class="bi bi-geo-alt"></i> 12 شارع الحسن الثاني، الرباط
+            </li>
+            <li class="footer__item">
+              <a href="tel:+212600000000" dir="ltr"
+                ><i class="bi bi-telephone"></i> +212 6 00 00 00 00</a
+              >
+            </li>
+            <li class="footer__item">
+              <i class="bi bi-clock"></i> <span dir="ltr">09:00 – 19:00</span> ·
+              الاثنين-السبت
+            </li>
+          </ul>
+        </div>
+
+        <div class="footer__bottom">
+          <p class="mb-0">
+            &copy; <span id="footerYear"></span> إشراقة. جميع الحقوق محفوظة.
+          </p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- ===== FLOATING SELECTION BUTTON (mobile) ===== -->
+    <button
+      class="fab-cart"
+      id="fabCart"
+      aria-label="افتح اختياراتي"
+      style="display: none"
+    >
+      <svg
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+      >
+        <rect x="3" y="4" width="18" height="18" rx="2" />
+        <line x1="16" y1="2" x2="16" y2="6" />
+        <line x1="8" y1="2" x2="8" y2="6" />
+        <line x1="3" y1="10" x2="21" y2="10" />
+      </svg>
+      <span class="fab-cart__count" id="fabCartCount">0</span>
+    </button>
+
+    <!-- ===== TOAST ===== -->
+    <div class="toast" id="toast">
+      <svg
+        width="16"
+        height="16"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2.5"
+      >
+        <polyline points="20 6 9 17 4 12" />
+      </svg>
+      <span id="toastText">أُضيف إلى اختياراتي</span>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="script.js?v=14"></script>
+  </body>
+</html>
